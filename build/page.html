@@ -1,0 +1,230 @@
+<!doctype html>
+<html><head><meta charset="utf-8"/><title>Sunday Ledger front page</title><style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1024px; height: 1024px; overflow: hidden; }
+  body { font-family: 'DejaVu Sans', sans-serif; background: #eee8d6; color: #172321; }
+  .page {
+    width: 1024px; height: 1024px; padding: 12px 16px 10px;
+    display: flex; flex-direction: column; gap: 8px;
+    background:
+      radial-gradient(circle at 20% 8%, rgba(111,80,48,.08), transparent 22%),
+      repeating-linear-gradient(0deg, rgba(40,42,35,.025) 0 1px, transparent 1px 4px),
+      #f1ead6;
+  }
+  .masthead { height: 68px; border-bottom: 4px double #172321; position: relative; text-align: center; flex: none; }
+  .masthead .micro { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; font-size: 8.7px; font-weight: 700; letter-spacing: 1px; color: #6c332d; }
+  h1 { margin: 8px 0 1px; font-family: 'DejaVu Serif', serif; font-size: 43px; line-height: 1; letter-spacing: 3px; font-weight: 700; }
+  h1 .red { color: #a9362d; }
+  .dateline { font-size: 9.4px; font-weight: 700; letter-spacing: 1px; color: #283430; }
+  .dateline b { color: #a9362d; }
+  .lead, .card, .medium-card, .wire-strip { background: rgba(255,252,239,.74); border: 1px solid #26332f; box-shadow: 2px 2px 0 rgba(38,51,47,.16); }
+  .lead { height: 244px; flex: none; position: relative; padding: 8px 10px 7px; overflow: hidden; border-top: 5px solid var(--tone); display: flex; flex-direction: column; }
+  .lead-top, .card-meta { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; font-size: 8.6px; letter-spacing: .7px; color: #5e675f; text-transform: uppercase; }
+  .lead-top b, .card-meta b { color: var(--tone); }
+  .lead-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 45% 55%; gap: 10px; align-items: stretch; margin-top: 4px; }
+  .lead-copy { min-width: 0; display: flex; flex-direction: column; }
+  .lead h2 { margin: 0 0 5px; font-family: 'DejaVu Serif', serif; font-size: 28px; line-height: 1.04; letter-spacing: -.55px; color: #101b19; }
+  .lede { margin: 0 0 5px; font-family: 'DejaVu Serif', serif; font-size: 12.2px; line-height: 1.25; color: #26302d; }
+  .lead-art { border: 1px solid #53615c; overflow: hidden; background: #b9d5dc; min-height: 0; }
+  .lead-art .art { width: 100%; height: 100%; display: block; }
+  .why { color: #9e342e; font-size: 8.8px; line-height: 1.2; font-weight: 600; }
+  .why b { color: #8c2c27; letter-spacing: .4px; }
+  .lead-why { margin-top: auto; font-size: 9.2px; }
+  .lead-bottom { display: grid; grid-template-columns: 1.5fr 1fr; gap: 10px; align-items: center; margin: 5px -10px -7px; padding: 3px 10px 4px; background: #f7f0dc; border-top: 1px solid #9e9271; }
+  .lead-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .lead-facts span { border-left: 1px solid #a89773; padding-left: 5px; font-size: 8.4px; font-weight: 700; color: #26332f; text-align: left; white-space: nowrap; }
+  .lead footer, .card footer, .medium-card footer { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid #b4a987; padding-top: 3px; font-family: 'DejaVu Sans Condensed', 'DejaVu Sans', sans-serif; font-size: 8.4px; line-height: 1.1; color: #59645e; letter-spacing: .15px; }
+  .lead footer { border-top: 0; padding-top: 2px; }
+  .lead footer b, .card footer b, .medium-card footer b { color: #2f403b; }
+  .medium-row { height: 168px; flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .medium-card { overflow: hidden; display: grid; grid-template-columns: 148px 1fr; border-left: 5px solid var(--tone); min-width: 0; }
+  .medium-art { height: 100%; overflow: hidden; border-right: 1px solid #7f877d; position: relative; }
+  .medium-art .art { width: 148px; height: 100%; display: block; }
+  .medium-copy { padding: 7px 9px 6px; min-width: 0; display: flex; flex-direction: column; }
+  .medium-card h3 { margin: 3px 0 3px; font-family: 'DejaVu Serif', serif; font-size: 17.4px; line-height: 1.07; color: #111d1b; letter-spacing: -.2px; }
+  .medium-card p { margin: 0 0 4px; font-family: 'DejaVu Sans Condensed', 'DejaVu Sans', sans-serif; font-size: 10.1px; line-height: 1.22; color: #303934; }
+  .medium-card .why { margin-top: auto; font-family: 'DejaVu Sans Condensed', 'DejaVu Sans', sans-serif; font-size: 8.3px; }
+  .wire-strip { height: 50px; flex: none; display: grid; grid-template-columns: 76px repeat(3, 1fr); overflow: hidden; border-left: 5px solid #26332f; }
+  .wire-title { display: flex; align-items: center; justify-content: center; background: #26332f; color: #f2ead5; font-size: 8.4px; font-weight: 800; text-align: center; letter-spacing: .7px; line-height: 1.1; }
+  .wire-note { padding: 4px 8px 3px; border-right: 1px solid #a89b79; min-width: 0; }
+  .wire-note:last-child { border-right: 0; }
+  .wire-note b { display: block; font-size: 8.1px; color: #96362e; letter-spacing: .45px; white-space: nowrap; margin-bottom: 2px; }
+  .wire-note span { display: block; font-family: 'DejaVu Sans Condensed', 'DejaVu Sans', sans-serif; font-size: 8.7px; line-height: 1.16; color: #2e3834; }
+  .story-grid { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 8px; min-height: 0; }
+  .card { position: relative; overflow: hidden; padding: 6px 8px 5px; border-top: 4px solid var(--tone); display: flex; flex-direction: column; min-height: 0; }
+  .card .thumb { height: 37px; margin: 3px 0 4px; overflow: hidden; border: 1px solid #758077; background: #d6dfd8; flex: none; }
+  .card .thumb .art { width: 100%; height: 100%; display: block; }
+  .card h3 { margin: 0 0 3px; font-family: 'DejaVu Serif', serif; font-size: 16px; line-height: 1.07; color: #111d1b; letter-spacing: -.2px; }
+  .card p { margin: 0 0 3px; font-family: 'DejaVu Sans Condensed', 'DejaVu Sans', sans-serif; font-size: 9.9px; line-height: 1.21; color: #303934; }
+  .card .why { font-family: 'DejaVu Sans Condensed', 'DejaVu Sans', sans-serif; font-size: 8.1px; margin-bottom: 3px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 2px 5px; margin-top: auto; padding-top: 2px; border-top: 1px dotted #a89b79; font-family: 'DejaVu Sans Condensed', 'DejaVu Sans', sans-serif; }
+  .facts span { font-size: 7.8px; font-weight: 700; color: #33443f; white-space: nowrap; }
+  .facts span:before { content: '■'; color: var(--tone); font-size: 5px; margin-right: 3px; vertical-align: 1px; }
+  .page-footer { height: 24px; flex: none; display: flex; justify-content: space-between; align-items: end; border-top: 2px solid #172321; padding-top: 4px; font-size: 7.2px; letter-spacing: .3px; color: #4d5953; }
+  .page-footer b { color: #96362e; letter-spacing: .6px; }
+</style></head><body><main class="page">
+  <header class="masthead">
+    <div class="micro"><span>INDEPENDENT WORLD EDITION</span><span>UTC DESK · CLOSED 15:35</span></div>
+    <h1>THE SUNDAY <span class="red">LEDGER</span></h1>
+    <div class="dateline"><b>SUNDAY 6 DECEMBER 2026</b> &nbsp;·&nbsp; 9 REPORTS + 3 WIRE BRIEFS · EVERY ITEM SOURCED + DATED</div>
+  </header>
+  <section class="lead" style="--tone:#b84235">
+    <div class="lead-top"><b>LEAD · GULF CRISIS</b><span>DOHA / STRAIT OF HORMUZ</span></div>
+    <div class="lead-main">
+      <div class="lead-copy">
+        <h2>Doha seeks exit ramp as Hormuz tension rises</h2>
+        <p class="lede">Six regional foreign ministers, including Iran’s Abbas Araghchi and Saudi Arabia’s Prince Faisal bin Farhan, met around the Doha Forum to press for de-escalation in the US–Iran war. Araghchi said distrust blocked talks and warned events could “go out of control”. Iran claimed five tanker fires and friendly fire in a US F-16 crash; Washington confirmed neither.</p>
+        <div class="why lead-why"><b>WHY IT MATTERS</b> Hormuz carries about a fifth of global oil trade; even unverified incidents move insurance and fuel costs.</div>
+      </div>
+      <div class="lead-art"><svg class="art" viewBox="0 0 600 238" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><rect width="600" height="238" fill="#9cc7d1"/>
+  <defs>
+    <linearGradient id="sea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a9d3da"/><stop offset="1" stop-color="#4f8798"/></linearGradient>
+    <pattern id="chartgrid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#ffffff" stroke-width="1" opacity=".16"/></pattern>
+    <pattern id="wave" width="42" height="14" patternUnits="userSpaceOnUse"><path d="M0 8 Q10 3 21 8 T42 8" fill="none" stroke="#e4f2ef" stroke-width="1.2" opacity=".58"/></pattern>
+  </defs>
+  <rect width="600" height="238" fill="url(#sea)"/><rect width="600" height="238" fill="url(#chartgrid)"/><rect width="600" height="238" fill="url(#wave)" opacity=".58"/>
+  <path d="M0 0 H270 C246 20 229 39 190 55 C143 74 91 83 0 119 Z" fill="#d9bd78"/>
+  <path d="M0 0 H270 C246 20 229 39 190 55 C143 74 91 83 0 119" fill="none" stroke="#8b7140" stroke-width="2"/>
+  <path d="M600 238 V119 C548 122 516 139 480 161 C438 187 405 207 350 238 Z" fill="#d3b36f"/>
+  <path d="M600 119 C548 122 516 139 480 161 C438 187 405 207 350 238" fill="none" stroke="#826a3e" stroke-width="2"/>
+  <path d="M18 18 C76 27 128 11 196 28" fill="none" stroke="#b99c5c" stroke-width="1" opacity=".5"/><path d="M18 35 C76 44 128 28 196 45" fill="none" stroke="#b99c5c" stroke-width="1" opacity=".5"/><path d="M18 52 C76 61 128 45 196 62" fill="none" stroke="#b99c5c" stroke-width="1" opacity=".5"/>
+  <text x="78" y="34" font-family="DejaVu Sans" font-size="14" font-weight="700" fill="#664e26" letter-spacing="2">IRAN</text>
+  <text x="475" y="220" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#665027" letter-spacing="1.5">OMAN</text>
+  <path d="M117 119 C205 83 330 87 475 139" fill="none" stroke="#f7e7a3" stroke-width="5" stroke-linecap="round" stroke-dasharray="11 9" opacity=".95"/>
+  <text x="138" y="96" font-family="DejaVu Sans" font-size="9" font-weight="700" fill="#f8efd0" letter-spacing="1.1">TANKER LANE</text>
+  <g transform="translate(210 106) rotate(-8)"><rect x="-34" y="-8" width="68" height="16" rx="4" fill="#22323a"/><rect x="-15" y="-19" width="24" height="12" fill="#eee8d8"/><path d="M34 -4 L50 0 L34 4Z" fill="#22323a"/><path d="M-28 9 C-7 15 19 14 43 8" fill="none" stroke="#d7eeee" stroke-width="2" opacity=".65"/></g>
+  <g transform="translate(338 119) rotate(8)"><rect x="-36" y="-9" width="72" height="18" rx="4" fill="#263842"/><rect x="-8" y="-21" width="24" height="13" fill="#f0eadb"/><path d="M36 -5 L54 0 L36 5Z" fill="#263842"/><path d="M-10 -27 C-18 -43 1 -47 4 -31 C12 -48 31 -38 20 -23 C33 -31 42 -13 25 -8" fill="none" stroke="#46534f" stroke-width="8" stroke-linecap="round" opacity=".55"/><path d="M-7 -24 L2 -43 L8 -23 L19 -39 L20 -17 Z" fill="#c84931"/><path d="M2 -23 L8 -34 L12 -19 Z" fill="#f2c14f"/></g>
+  <g transform="translate(438 139) rotate(19)"><rect x="-29" y="-7" width="58" height="14" rx="4" fill="#2c3d43"/><rect x="-2" y="-16" width="17" height="9" fill="#efe8d8"/><path d="M29 -4 L43 0 L29 4Z" fill="#2c3d43"/></g>
+  <path d="M397 52 L457 82 L505 113" fill="none" stroke="#f4efe0" stroke-width="2" stroke-dasharray="4 5" opacity=".85"/><path d="M505 113 l-11 -1 l7 -8" fill="none" stroke="#f4efe0" stroke-width="2"/><text x="314" y="43" font-family="DejaVu Sans" font-size="9" font-weight="700" fill="#f5eed5">F-16 ACCOUNT DISPUTED</text>
+  <g transform="translate(22 154)"><rect width="185" height="58" rx="4" fill="#f6efdb" opacity=".95"/><text x="12" y="17" font-family="DejaVu Sans" font-size="10" font-weight="700" fill="#30444b">DOHA · SIX-POWER TALKS</text><circle cx="35" cy="39" r="12" fill="#d7c493"/><circle cx="35" cy="39" r="5" fill="#f6efdb"/><circle cx="21" cy="46" r="5" fill="#9b3830"/><circle cx="39" cy="32" r="5" fill="#2f746d"/><circle cx="57" cy="46" r="5" fill="#d0a43e"/><circle cx="75" cy="32" r="5" fill="#4d6f87"/><circle cx="93" cy="46" r="5" fill="#6c527d"/><circle cx="111" cy="32" r="5" fill="#78613b"/><text x="116" y="43" font-family="DejaVu Sans" font-size="8.5" fill="#4b5148">exit-ramp push</text></g>
+  <g transform="translate(438 20)"><rect width="140" height="52" rx="4" fill="#f7efd9" opacity=".95"/><text x="11" y="16" font-family="DejaVu Sans" font-size="10" font-weight="700" fill="#7f352e">HORMUZ CLAIMS</text><text x="11" y="30" font-family="DejaVu Sans" font-size="8.5" fill="#4d4c42">5 tanker fires · unverified</text><text x="11" y="42" font-family="DejaVu Sans" font-size="8.5" fill="#4d4c42">US confirmation absent</text></g>
+  <g transform="translate(18 18)"><rect width="150" height="24" rx="2" fill="#20424e" opacity=".82"/><text x="9" y="16" font-family="DejaVu Sans" font-size="8.5" font-weight="700" fill="#eef2df" letter-spacing=".6">SCHEMATIC SEA CHART</text></g>
+</svg></div>
+    </div>
+    <div class="lead-bottom">
+      <div class="lead-facts"><span>6 foreign ministers</span><span>5 tanker claims</span><span>1 F-16 dispute</span><span>20% of oil trade</span></div>
+      <footer><b>AP / AL JAZEERA / XINHUA</b><span>REPORTED 6 DECEMBER 2026</span></footer>
+    </div>
+  </section>
+  <div class="medium-row"><article class="medium-card" style="--tone:#8f3a34">
+    <div class="medium-art"><svg class="art panel-art" viewBox="0 0 148 168" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><rect width="148" height="168" fill="#aeb9b3"/>
+  <rect y="126" width="148" height="42" fill="#4e5854"/>
+  <rect x="8" y="82" width="22" height="58" fill="#68736e"/><rect x="13" y="94" width="4" height="6" fill="#ddd3a8" opacity=".6"/><rect x="21" y="111" width="4" height="6" fill="#ddd3a8" opacity=".45"/><rect x="34" y="94" width="22" height="58" fill="#68736e"/><rect x="39" y="102" width="4" height="6" fill="#ddd3a8" opacity=".6"/><rect x="47" y="111" width="4" height="6" fill="#ddd3a8" opacity=".45"/><rect x="63" y="82" width="22" height="58" fill="#68736e"/><rect x="68" y="94" width="4" height="6" fill="#ddd3a8" opacity=".6"/><rect x="76" y="111" width="4" height="6" fill="#ddd3a8" opacity=".45"/><rect x="98" y="94" width="22" height="58" fill="#68736e"/><rect x="103" y="102" width="4" height="6" fill="#ddd3a8" opacity=".6"/><rect x="111" y="111" width="4" height="6" fill="#ddd3a8" opacity=".45"/><rect x="122" y="82" width="22" height="58" fill="#68736e"/><rect x="127" y="94" width="4" height="6" fill="#ddd3a8" opacity=".6"/><rect x="135" y="111" width="4" height="6" fill="#ddd3a8" opacity=".45"/>
+  <path d="M82 91 C68 78 70 62 82 55 C75 39 88 24 102 31 C111 15 133 24 130 44 C145 52 141 74 124 78 C118 95 96 101 82 91Z" fill="#d9d7cb" opacity=".9"/>
+  <path d="M93 91 C84 80 89 68 99 64 C96 51 108 43 117 51 C128 47 136 59 129 69 C132 82 117 94 105 90Z" fill="#8e9994" opacity=".78"/>
+  <path d="M91 107 L98 91 L104 104 L112 88 L118 110 Z" fill="#c84d32"/>
+  <path d="M99 104 L104 95 L109 107 Z" fill="#f1bd55"/>
+  <path d="M77 132 H138" stroke="#2f3835" stroke-width="2" stroke-dasharray="6 5"/>
+</svg></div>
+    <div class="medium-copy">
+      <div class="card-meta"><b>MIDDLE EAST</b><span>GAZA CITY</span></div>
+      <h3>Israel says Gaza strike killed Hamas military chief</h3>
+      <p>Israel said an overnight apartment strike killed Nafez Sabih, head of Hamas’s military wing. A relative confirmed his death to Al Jazeera. Palestinian Civil Defence said at least six people, including a child, died in the building; Hamas had not confirmed the claim by morning.</p>
+      <div class="why"><b>WHY IT MATTERS</b> The removal of another Hamas commander tests already fragile ceasefire channels.</div>
+      <footer><b>AP / AL JAZEERA</b><span>6 DECEMBER 2026</span></footer>
+    </div>
+  </article><article class="medium-card" style="--tone:#6f5030">
+    <div class="medium-art"><svg class="art panel-art" viewBox="0 0 148 168" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><rect width="148" height="168" fill="#c5aa72"/>
+  <path d="M0 16 C38 25 68 20 96 29 C117 35 132 34 148 29 V168 H0Z" fill="#8e6845"/>
+  <path d="M15 35 H133 L112 154 H36Z" fill="#d0b276"/>
+  <path d="M28 55 H121 L112 79 H37Z" fill="#a77b51"/>
+  <path d="M39 84 H110 L102 106 H48Z" fill="#d0b276"/>
+  <path d="M51 112 H99 L91 135 H59Z" fill="#75543e"/>
+  <path d="M20 42 H128 M30 70 H117 M42 96 H107 M55 123 H94" stroke="#ead39b" stroke-width="2" opacity=".6"/>
+  <g transform="translate(82 29)"><rect x="0" y="14" width="35" height="14" rx="2" fill="#e2bd3f"/><rect x="23" y="7" width="13" height="11" fill="#344041"/><circle cx="8" cy="31" r="5" fill="#242b2c"/><circle cx="29" cy="31" r="5" fill="#242b2c"/></g>
+  <path d="M18 28 l19 -19 l20 19" fill="none" stroke="#453a30" stroke-width="3"/><path d="M37 9 v33" stroke="#453a30" stroke-width="2"/>
+</svg></div>
+    <div class="medium-copy">
+      <div class="card-meta"><b>PAKISTAN · SECURITY</b><span>BALOCHISTAN</span></div>
+      <h3>Barrick shuts Reko Diq after eight hostages are killed</h3>
+      <p>Barrick suspended all work after militants killed four employees and four contractors. Pakistan said seven attackers and one soldier died in the rescue operation and more than 1,000 workers were evacuated. The foreign dead were one Australian and two South Africans.</p>
+      <div class="why"><b>WHY IT MATTERS</b> The assault strikes a flagship foreign-investment project long treated as too big to attack.</div>
+      <footer><b>AP / BARRICK</b><span>6 DECEMBER 2026</span></footer>
+    </div>
+  </article></div>
+  <section class="wire-strip">
+    <div class="wire-title">WIRE<br/>BRIEFS</div>
+    <div class="wire-note"><b>ISRAEL COALITION</b><span>Eisenkot faces a midnight mandate deadline; his bloc holds 47 of 120 seats. REUTERS / AL JAZEERA · 6 DEC 2026</span></div><div class="wire-note"><b>UKRAINE TALKS</b><span>Europe, NATO and Kyiv seek envoy talks; Moscow says Europe must clarify its role. REUTERS · 6 DEC 2026</span></div><div class="wire-note"><b>DRC + EBOLA</b><span>Donors demand an FRN halt before Uvira and humanitarian corridors. US STATE DEPT / AL JAZEERA · 6 DEC 2026</span></div>
+  </section>
+  <section class="story-grid"><article class="card" style="--tone:#8a5b2b">
+    <div class="card-meta"><b>AFRICA · ELECTION</b><span>BANJUL</span></div>
+    <div class="thumb"><svg class="art" viewBox="0 0 320 74" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><rect width="320" height="74" fill="#d5c477"/>
+  <circle cx="70" cy="36" r="28" fill="#a8342e"/><rect x="43" y="31" width="54" height="35" rx="5" fill="#7e2b28"/><ellipse cx="70" cy="31" rx="27" ry="10" fill="#c84b3e"/><ellipse cx="70" cy="31" rx="18" ry="5" fill="#3a2725"/>
+  <circle cx="70" cy="24" r="6" fill="#f2e5b7"/><path d="M70 31 q-3 12 -1 22" stroke="#f2e5b7" stroke-width="2" fill="none"/>
+  <g transform="translate(128 18)"><rect width="34" height="42" rx="3" fill="#2f705e"/><ellipse cx="17" cy="10" rx="14" ry="5" fill="#f0e7c9" opacity=".9"/><circle cx="17" cy="8" r="4" fill="#f5f0dc"/></g><g transform="translate(174 18)"><rect width="34" height="42" rx="3" fill="#31536f"/><ellipse cx="17" cy="10" rx="14" ry="5" fill="#f0e7c9" opacity=".9"/><circle cx="17" cy="8" r="4" fill="#f5f0dc"/></g><g transform="translate(220 18)"><rect width="34" height="42" rx="3" fill="#8a5b2b"/><ellipse cx="17" cy="10" rx="14" ry="5" fill="#f0e7c9" opacity=".9"/><circle cx="17" cy="8" r="4" fill="#f5f0dc"/></g>
+  <path d="M255 22 h42 v31 h-42z" fill="#f1e6c4"/><path d="M260 28 h32 M260 35 h32 M260 42 h20" stroke="#675331" stroke-width="2"/>
+</svg></div>
+    <h3>Gambia counts marbles in Barrow’s third-term test</h3>
+    <p>Counting continued after Saturday’s marble-and-drum presidential vote. President Adama Barrow faced six challengers, led by Ousainou Darboe; with no runoff, the electoral commission expected a result on Sunday.</p>
+    <div class="why"><b>WHY IT MATTERS</b> The one-round result shapes democratic reform and migration politics in mainland Africa’s smallest country.</div>
+    <div class="facts"><span>1.15m voters</span><span>1,773 stations</span><span>7 candidates</span></div>
+    <footer><b>AP / ANADOLU</b><span>6 DECEMBER 2026</span></footer>
+  </article><article class="card" style="--tone:#2f6373">
+    <div class="card-meta"><b>EUROPE · ELECTION</b><span>NORTHERN CYPRUS</span></div>
+    <div class="thumb"><svg class="art" viewBox="0 0 320 74" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><rect width="320" height="74" fill="#bfd1d7"/>
+  <path d="M60 34 C90 16 129 20 159 30 C190 41 225 29 255 38 C235 52 192 58 153 53 C111 49 82 49 60 34Z" fill="#e0c988" stroke="#806d3b" stroke-width="2"/>
+  <path d="M158 31 C164 38 164 45 158 53" fill="none" stroke="#a33e35" stroke-width="2" stroke-dasharray="4 3"/>
+  <g transform="translate(34 17) rotate(3)"><rect width="28" height="36" rx="2" fill="#f7f0d8"/><path d="M6 9 h16 M6 16 h16 M6 23 h10" stroke="#53666b" stroke-width="2"/><rect x="5" y="27" width="8" height="5" fill="#b84235"/></g><g transform="translate(73 13) rotate(-4)"><rect width="28" height="36" rx="2" fill="#f7f0d8"/><path d="M6 9 h16 M6 16 h16 M6 23 h10" stroke="#53666b" stroke-width="2"/><rect x="5" y="27" width="8" height="5" fill="#b84235"/></g><g transform="translate(112 17) rotate(3)"><rect width="28" height="36" rx="2" fill="#f7f0d8"/><path d="M6 9 h16 M6 16 h16 M6 23 h10" stroke="#53666b" stroke-width="2"/><rect x="5" y="27" width="8" height="5" fill="#b84235"/></g><g transform="translate(229 13) rotate(-4)"><rect width="28" height="36" rx="2" fill="#f7f0d8"/><path d="M6 9 h16 M6 16 h16 M6 23 h10" stroke="#53666b" stroke-width="2"/><rect x="5" y="27" width="8" height="5" fill="#b84235"/></g><g transform="translate(268 17) rotate(3)"><rect width="28" height="36" rx="2" fill="#f7f0d8"/><path d="M6 9 h16 M6 16 h16 M6 23 h10" stroke="#53666b" stroke-width="2"/><rect x="5" y="27" width="8" height="5" fill="#b84235"/></g>
+  <circle cx="160" cy="36" r="13" fill="#2f6373" opacity=".92"/><text x="160" y="41" text-anchor="middle" font-family="DejaVu Sans" font-size="13" font-weight="700" fill="#fff">50</text>
+</svg></div>
+    <h3>Turkish Cypriots vote in first combined ballot</h3>
+    <p>Voters chose a 50-seat assembly and local leaders in simultaneous elections for the first time. Polls close at 18:00; the result may shape the next attempt to restart reunification talks.</p>
+    <div class="why"><b>WHY IT MATTERS</b> Five ballots per voter make turnout and the 5% parliamentary threshold decisive.</div>
+    <div class="facts"><span>227,642 voters</span><span>998 stations</span><span>50 seats</span></div>
+    <footer><b>CYPRUS MAIL / AFP</b><span>6 DECEMBER 2026</span></footer>
+  </article><article class="card" style="--tone:#2f705e">
+    <div class="card-meta"><b>CLIMATE · AMERICAS</b><span>MANABÍ, ECUADOR</span></div>
+    <div class="thumb"><svg class="art" viewBox="0 0 320 74" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><rect width="320" height="74" fill="#89aebc"/>
+  <path d="M0 42 C46 34 77 49 119 42 C168 34 208 48 258 41 C283 38 304 39 320 43 V74 H0Z" fill="#376f7e"/>
+  <path d="M0 49 C57 41 98 57 145 50 C195 43 239 57 320 49" fill="none" stroke="#c4e1e3" stroke-width="3" opacity=".8"/>
+  <g transform="translate(48 25)"><path d="M0 15 L20 0 L40 15Z" fill="#774637"/><rect x="5" y="15" width="30" height="22" fill="#c9a36e"/><rect x="16" y="23" width="8" height="14" fill="#4f3a30"/></g><g transform="translate(132 21)"><path d="M0 15 L20 0 L40 15Z" fill="#774637"/><rect x="5" y="15" width="30" height="22" fill="#c9a36e"/><rect x="16" y="23" width="8" height="14" fill="#4f3a30"/></g><g transform="translate(219 25)"><path d="M0 15 L20 0 L40 15Z" fill="#774637"/><rect x="5" y="15" width="30" height="22" fill="#c9a36e"/><rect x="16" y="23" width="8" height="14" fill="#4f3a30"/></g>
+  <path d="M250 31 q20 -15 40 0" fill="none" stroke="#f2d37b" stroke-width="4"/><path d="M266 31 v-24" stroke="#5b4a2e" stroke-width="3"/><path d="M266 7 l16 8 l-16 8z" fill="#d65037"/>
+  <path d="M28 4 q7 12 0 18 q-7 -6 0 -18" fill="#dceef1" opacity=".8"/><path d="M69 4 q7 12 0 18 q-7 -6 0 -18" fill="#dceef1" opacity=".8"/><path d="M178 4 q7 12 0 18 q-7 -6 0 -18" fill="#dceef1" opacity=".8"/><path d="M290 4 q7 12 0 18 q-7 -6 0 -18" fill="#dceef1" opacity=".8"/>
+</svg></div>
+    <h3>El Niño floods force boat rescues in Ecuador</h3>
+    <p>Weekend rain sent water, mud and debris through San Vicente, killing at least one person and leaving three missing in initial counts. More than 100 homes were hit; the UN says over 144,000 people have been affected since August.</p>
+    <div class="why"><b>WHY IT MATTERS</b> The strongest El Niño in modern records is expected to peak between December and January.</div>
+    <div class="facts"><span>3 missing</span><span>100+ homes</span><span>144,000 affected</span></div>
+    <footer><b>AL JAZEERA / AFP</b><span>6 DECEMBER 2026</span></footer>
+  </article><article class="card" style="--tone:#6d527f">
+    <div class="card-meta"><b>ECONOMY · JAPAN</b><span>TOKYO</span></div>
+    <div class="thumb"><svg class="art" viewBox="0 0 320 74" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><rect width="320" height="74" fill="#d8d1c5"/>
+  <path d="M18 58 C55 54 69 42 103 43 C138 44 158 29 193 31 C232 33 256 17 302 13" fill="none" stroke="#6d527f" stroke-width="5" stroke-linecap="round"/>
+  <path d="M18 58 C55 54 69 42 103 43 C138 44 158 29 193 31 C232 33 256 17 302 13 L302 74 H18Z" fill="#6d527f" opacity=".12"/>
+  <g transform="translate(58 15)"><rect width="72" height="42" rx="4" fill="#f3ecd9"/><circle cx="36" cy="21" r="14" fill="#b84235"/><text x="36" y="27" text-anchor="middle" font-family="DejaVu Serif" font-size="18" font-weight="700" fill="#fff">¥</text></g>
+  <text x="238" y="57" text-anchor="middle" font-family="DejaVu Sans" font-size="10" font-weight="700" fill="#4c3d5b">POLICY RATE</text>
+</svg></div>
+    <h3>Bank of Japan signals a third rise, to 1.5%</h3>
+    <p>The central bank told the government it intends to raise its policy rate from 1.25% at its 17–18 December meeting, Kyodo reported. It would be Japan’s third increase this year and the highest short-term rate since 1995.</p>
+    <div class="why"><b>WHY IT MATTERS</b> Oil pressure and a weak yen are outweighing fears that dearer credit will chill consumption.</div>
+    <div class="facts"><span>+25 bp expected</span><span>highest since 1995</span><span>3rd rise</span></div>
+    <footer><b>KYODO / REUTERS</b><span>6 DECEMBER 2026</span></footer>
+  </article><article class="card" style="--tone:#31536f">
+    <div class="card-meta"><b>AVIATION · SEARCH</b><span>SOUTHERN INDIAN OCEAN</span></div>
+    <div class="thumb"><svg class="art" viewBox="0 0 320 74" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><rect width="320" height="74" fill="#678da3"/>
+  <defs><pattern id="sonar" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="15" cy="15" r="4" fill="none" stroke="#c8e2e9" stroke-width="1" opacity=".5"/><circle cx="15" cy="15" r="10" fill="none" stroke="#c8e2e9" stroke-width="1" opacity=".25"/></pattern></defs>
+  <rect width="320" height="74" fill="url(#sonar)"/>
+  <path d="M0 48 C58 40 99 57 157 48 C220 39 263 55 320 45 V74 H0Z" fill="#294f65" opacity=".82"/>
+  <g transform="translate(155 29) rotate(-13)"><path d="M-54 0 L6 -8 L52 0 L6 8Z" fill="#eef0e8"/><path d="M-7 -7 L13 -26 L22 -25 L12 -5Z" fill="#eef0e8"/><path d="M-6 7 L16 23 L24 21 L12 5Z" fill="#d7ded9"/><path d="M45 -2 L60 -9 L56 0 L60 9Z" fill="#eef0e8"/><circle cx="-45" cy="0" r="3" fill="#31536f"/></g>
+  <path d="M35 58 H285" stroke="#f1d783" stroke-width="2" stroke-dasharray="6 5"/>
+</svg></div>
+    <h3>MH370 search restarts under a no-find, no-fee deal</h3>
+    <p>Families said Ocean Infinity resumed looking for the Malaysia Airlines Boeing 777, missing since 2014 with 227 passengers and 12 crew. The agreement covers 15,000 square kilometres and pays $70 million only if wreckage is found.</p>
+    <div class="why"><b>WHY IT MATTERS</b> The scan is the most consequential search since the original underwater hunt ended without the main wreck.</div>
+    <div class="facts"><span>239 aboard</span><span>15,000 km²</span><span>$70m success fee</span></div>
+    <footer><b>REUTERS / BERNAMA</b><span>6 DECEMBER 2026</span></footer>
+  </article><article class="card" style="--tone:#8d4030">
+    <div class="card-meta"><b>SPORT · SEASON FINALE</b><span>YAS MARINA</span></div>
+    <div class="thumb"><svg class="art" viewBox="0 0 320 74" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><rect width="320" height="74" fill="#3b4648"/>
+  <path d="M26 51 C67 17 112 15 154 35 C191 52 230 54 292 20" fill="none" stroke="#e8e0cd" stroke-width="14" stroke-linecap="round"/>
+  <path d="M26 51 C67 17 112 15 154 35 C191 52 230 54 292 20" fill="none" stroke="#8d4030" stroke-width="10" stroke-linecap="round" stroke-dasharray="12 10"/>
+  <g transform="translate(157 31) rotate(9)"><rect x="-35" y="-7" width="70" height="13" rx="6" fill="#20282d"/><rect x="-4" y="-13" width="22" height="9" rx="3" fill="#d84f37"/><path d="M29 -3 L49 0 L29 4Z" fill="#20282d"/><circle cx="-21" cy="8" r="7" fill="#111"/><circle cx="24" cy="8" r="7" fill="#111"/><circle cx="-21" cy="8" r="3" fill="#aeb8b8"/><circle cx="24" cy="8" r="3" fill="#aeb8b8"/></g>
+</svg></div>
+    <h3>Hadjar starts the Abu Dhabi finale from maiden pole</h3>
+    <p>Isack Hadjar’s 1:23.956 lap put him 0.117 seconds ahead of Kimi Antonelli, with George Russell third and Max Verstappen fourth. The 58-lap race was due at 13:00 UTC, closing the Formula One season at dusk.</p>
+    <div class="why"><b>WHY IT MATTERS</b> A first pole puts Red Bull’s 22-year-old at the front as final prize-money places are settled.</div>
+    <div class="facts"><span>1:23.956 pole</span><span>+0.117s</span><span>58 laps</span></div>
+    <footer><b>FIA / BBC SPORT</b><span>6 DECEMBER 2026</span></footer>
+  </article></section>
+  <footer class="page-footer"><span><b>DATE CHECK:</b> older events appear only as background; each report carries its outlet and 6 Dec 2026 wire date.</span><span>OFFLINE RENDER · NO NETWORK</span></footer>
+</main></body></html>
